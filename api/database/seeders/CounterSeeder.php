@@ -1,0 +1,150 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Counter;
+use Illuminate\Database\Seeder;
+
+class CounterSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $counters = [
+            [
+                'name' => 'Tandoori Tales',
+                'slug' => 'tandoori-tales',
+                'category' => 'Indian',
+                'category_label' => 'INDIAN CUISINE',
+                'cuisine' => 'Indian',
+                'description' => 'Authentic Indian flavours straight from the tandoor.',
+                'rating' => 4.9,
+                'reviews' => 1200,
+                'image' => 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=75',
+                'tag' => 'CUSTOMER FAVOURITE',
+                'accent' => '#e77d3c',
+                'popular' => true,
+                'display_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Burger Society',
+                'slug' => 'burger-society',
+                'category' => 'Burgers',
+                'category_label' => 'BURGERS & GRILL',
+                'cuisine' => 'Burgers',
+                'description' => 'Smash burgers, loaded fries and grilled perfection.',
+                'rating' => 4.8,
+                'reviews' => 980,
+                'image' => 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=75',
+                'tag' => 'BEST SELLER',
+                'accent' => '#e5a13a',
+                'popular' => true,
+                'display_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Wok Republic',
+                'slug' => 'wok-republic',
+                'category' => 'Asian',
+                'category_label' => 'ASIAN & GLOBAL',
+                'cuisine' => 'Asian',
+                'description' => 'A delicious adventure through Asian street food.',
+                'rating' => 4.8,
+                'reviews' => 760,
+                'image' => 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=75',
+                'tag' => 'MUST TRY',
+                'accent' => '#b77b55',
+                'popular' => false,
+                'display_order' => 3,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'The Sweet Room',
+                'slug' => 'the-sweet-room',
+                'category' => 'Desserts',
+                'category_label' => 'DESSERTS & DRINKS',
+                'cuisine' => 'Desserts',
+                'description' => 'Decadent desserts and little moments of happiness.',
+                'rating' => 4.9,
+                'reviews' => 850,
+                'image' => 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=75',
+                'tag' => 'TRENDING',
+                'accent' => '#c17d9c',
+                'popular' => true,
+                'display_order' => 4,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Pizza District',
+                'slug' => 'pizza-district',
+                'category' => 'Pizza',
+                'category_label' => 'PIZZA & ITALIAN',
+                'cuisine' => 'Italian',
+                'description' => 'Wood-fired pizzas with fresh ingredients and bold flavours.',
+                'rating' => 4.7,
+                'reviews' => 640,
+                'image' => 'https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=75',
+                'tag' => 'WOOD FIRED',
+                'accent' => '#d68d42',
+                'popular' => false,
+                'display_order' => 5,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'The Noodle House',
+                'slug' => 'the-noodle-house',
+                'category' => 'Asian',
+                'category_label' => 'NOODLES & ASIAN',
+                'cuisine' => 'Asian',
+                'description' => 'Comforting bowls, wok-tossed noodles and rich sauces.',
+                'rating' => 4.8,
+                'reviews' => 520,
+                'image' => 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=75',
+                'tag' => 'CHEF SPECIAL',
+                'accent' => '#b77b55',
+                'popular' => false,
+                'display_order' => 6,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Green Bowl Co.',
+                'slug' => 'green-bowl-co',
+                'category' => 'Healthy',
+                'category_label' => 'FRESH & HEALTHY',
+                'cuisine' => 'Healthy',
+                'description' => 'Fresh salads, nourishing bowls and feel-good food.',
+                'rating' => 4.7,
+                'reviews' => 430,
+                'image' => 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=75',
+                'tag' => 'FRESH PICK',
+                'accent' => '#829b69',
+                'popular' => false,
+                'display_order' => 7,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Brew & Bean',
+                'slug' => 'brew-and-bean',
+                'category' => 'Drinks',
+                'category_label' => 'COFFEE & BEVERAGES',
+                'cuisine' => 'Beverages',
+                'description' => 'Artisan coffee, refreshing drinks and slow moments.',
+                'rating' => 4.8,
+                'reviews' => 710,
+                'image' => 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=75',
+                'tag' => 'DAILY FAVOURITE',
+                'accent' => '#b58a62',
+                'popular' => false,
+                'display_order' => 8,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($counters as $counter) {
+            Counter::updateOrCreate(
+                ['slug' => $counter['slug']],
+                $counter
+            );
+        }
+    }
+}
