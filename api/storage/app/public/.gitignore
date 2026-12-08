@@ -1,2 +1,11 @@
 *
 !.gitignore
+
+!counters/
+!counters/**
+
+!menu-categories/
+!menu-categories/**
+
+!counter-menu-items/
+!counter-menu-items/**
