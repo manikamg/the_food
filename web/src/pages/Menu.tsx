@@ -1,7 +1,7 @@
 //
 
 import { useEffect, useState } from 'react'
-import { Link, useParams } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { FiArrowLeft, FiSearch } from 'react-icons/fi'
 
 import { useAppDispatch, useAppSelector } from '#/hooks/redux'
@@ -15,18 +15,23 @@ function formatPrice(price: string | number) {
 }
 
 export default function CounterMenu() {
+  const counter = JSON.parse(localStorage.getItem('counter') || '{}')
   const dispatch = useAppDispatch()
 
-  const { slug } = useParams({from: '/counters/menu/$slug/'})
+  const {
+    counters,
+    loading: counterLoading,
+    error: counterError,
+  } = useAppSelector((state) => state.counters)
 
-  const { counters, loading: counterLoading, error: counterError } = useAppSelector((state) => state.counters)
-
-  const { menuItems, loading: menuLoading, error: menuError } = useAppSelector((state) => state.menuItems)
+  const {
+    menuItems,
+    loading: menuLoading,
+    error: menuError,
+  } = useAppSelector((state) => state.menuItems)
 
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState('All')
-
-  const counter = counters.find((item) => item.slug === slug)
 
   // Fetch counters
   useEffect(() => {

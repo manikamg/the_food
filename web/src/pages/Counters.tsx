@@ -9,10 +9,12 @@ import {
 
 import { useAppDispatch, useAppSelector } from '#/hooks/redux'
 import { fetchCounters } from '#/store/slices/countersSlice'
+import { fetchHome } from '#/store/slices/homeSlice'
 
 export default function Counters() {
   const dispatch = useAppDispatch()
 
+  const { homeData, hLoading } = useAppSelector((state) => state.home)
   const { counters, loading, error } = useAppSelector((state) => state.counters)
 
   const pageRef = useRef<HTMLElement>(null)
@@ -27,9 +29,15 @@ export default function Counters() {
   // Fetch counters
   useEffect(() => {
     if (counters.length === 0 && !loading && !error) {
+      dispatch(fetchHome())
       dispatch(fetchCounters())
     }
-  }, [dispatch, counters.length, loading, error])
+    if (localStorage.getItem('counter')) {
+      localStorage.removeItem('counter')
+    }
+
+    console.log('image hi image ', homeData?.image)
+  }, [dispatch, counters.length, loading, error, hLoading])
 
   // Visible counters
   const visibleCounters = counters.slice(0, visibleCount)
@@ -77,12 +85,12 @@ export default function Counters() {
     <main ref={pageRef} className="min-h-screen bg-[#171614] text-[#f5f0e8]">
       {/* Hero */}
       <Hero
-        eyebrow="Discover your next favourite"
-        titleTop="Good food."
-        titleHighlight="Great"
-        titleBottom="stories."
+        eyebrow={homeData?.eyebrow}
+        titleTop={homeData?.title_top}
+        titleHighlight={homeData?.title_center}
+        titleBottom=""
         description="Explore the counters, discover incredible flavours, and find something worth coming back for. Your next favourite meal starts here."
-        image="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=90"
+        image={homeData?.image}
         imageAlt="A delicious spread of freshly prepared food"
         ctaLabel="Discover counters"
         ctaTargetId="counter-list"
@@ -110,7 +118,7 @@ export default function Counters() {
             </div>
 
             <p className="max-w-[300px] text-xs leading-6 text-[#b4aa9c] md:text-right">
-              Your next favourite meal is just around the corner.
+              {homeData?.counter_head_description}
             </p>
           </div>
 
@@ -167,8 +175,11 @@ export default function Counters() {
                 {visibleCounters.map((counter, index) => (
                   <Link
                     key={counter.id}
-                    to="/counters/menu/$slug"
-                    params={{ slug: counter.slug }}
+                    onClick={() =>
+                      localStorage.setItem('counter', JSON.stringify(counter))
+                    }
+                    to="/counters/$counterSlug/menu"
+                    params={{ counterSlug: counter.slug }}
                     className="listing-card group relative flex h-[190px] min-w-0 flex-col overflow-hidden rounded-[18px] border border-white/[0.09] bg-[#211f1c] text-[#f7f1e8] shadow-[0_6px_20px_rgba(0,0,0,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none min-[420px]:h-[198px] sm:h-[308px] sm:rounded-[22px] sm:hover:-translate-y-1 sm:hover:border-[#e5ad62]/45 sm:hover:shadow-[0_18px_38px_rgba(0,0,0,0.4)]"
                   >
                     {/* Image */}
@@ -293,7 +304,7 @@ export default function Counters() {
             <span className="h-px flex-1 bg-white/10" />
 
             <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#9b9183]">
-              Good food. Great stories.
+              {homeData?.counter_footer_title}
             </span>
 
             <span className="h-px flex-1 bg-white/10" />

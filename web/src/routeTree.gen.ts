@@ -10,58 +10,44 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CountersMenuSlugIndexRouteImport } from './routes/counters/menu/$slug/index'
-import { Route as CountersMenuSlugItemSlugRouteImport } from './routes/counters/menu/$slug/$itemSlug'
+import { Route as CountersCounterSlugMenuIndexRouteImport } from './routes/counters/$counterSlug/menu/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CountersMenuSlugIndexRoute = CountersMenuSlugIndexRouteImport.update({
-  id: '/counters/menu/$slug/',
-  path: '/counters/menu/$slug/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CountersMenuSlugItemSlugRoute =
-  CountersMenuSlugItemSlugRouteImport.update({
-    id: '/counters/menu/$slug/$itemSlug',
-    path: '/counters/menu/$slug/$itemSlug',
+const CountersCounterSlugMenuIndexRoute =
+  CountersCounterSlugMenuIndexRouteImport.update({
+    id: '/counters/$counterSlug/menu/',
+    path: '/counters/$counterSlug/menu/',
     getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/counters/menu/$slug/$itemSlug': typeof CountersMenuSlugItemSlugRoute
-  '/counters/menu/$slug/': typeof CountersMenuSlugIndexRoute
+  '/counters/$counterSlug/menu/': typeof CountersCounterSlugMenuIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/counters/menu/$slug/$itemSlug': typeof CountersMenuSlugItemSlugRoute
-  '/counters/menu/$slug': typeof CountersMenuSlugIndexRoute
+  '/counters/$counterSlug/menu': typeof CountersCounterSlugMenuIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/counters/menu/$slug/$itemSlug': typeof CountersMenuSlugItemSlugRoute
-  '/counters/menu/$slug/': typeof CountersMenuSlugIndexRoute
+  '/counters/$counterSlug/menu/': typeof CountersCounterSlugMenuIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/counters/menu/$slug/$itemSlug' | '/counters/menu/$slug/'
+  fullPaths: '/' | '/counters/$counterSlug/menu/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/counters/menu/$slug/$itemSlug' | '/counters/menu/$slug'
-  id:
-    | '__root__'
-    | '/'
-    | '/counters/menu/$slug/$itemSlug'
-    | '/counters/menu/$slug/'
+  to: '/' | '/counters/$counterSlug/menu'
+  id: '__root__' | '/' | '/counters/$counterSlug/menu/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CountersMenuSlugItemSlugRoute: typeof CountersMenuSlugItemSlugRoute
-  CountersMenuSlugIndexRoute: typeof CountersMenuSlugIndexRoute
+  CountersCounterSlugMenuIndexRoute: typeof CountersCounterSlugMenuIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -73,18 +59,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/counters/menu/$slug/': {
-      id: '/counters/menu/$slug/'
-      path: '/counters/menu/$slug'
-      fullPath: '/counters/menu/$slug/'
-      preLoaderRoute: typeof CountersMenuSlugIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/counters/menu/$slug/$itemSlug': {
-      id: '/counters/menu/$slug/$itemSlug'
-      path: '/counters/menu/$slug/$itemSlug'
-      fullPath: '/counters/menu/$slug/$itemSlug'
-      preLoaderRoute: typeof CountersMenuSlugItemSlugRouteImport
+    '/counters/$counterSlug/menu/': {
+      id: '/counters/$counterSlug/menu/'
+      path: '/counters/$counterSlug/menu'
+      fullPath: '/counters/$counterSlug/menu/'
+      preLoaderRoute: typeof CountersCounterSlugMenuIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -92,8 +71,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CountersMenuSlugItemSlugRoute: CountersMenuSlugItemSlugRoute,
-  CountersMenuSlugIndexRoute: CountersMenuSlugIndexRoute,
+  CountersCounterSlugMenuIndexRoute: CountersCounterSlugMenuIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

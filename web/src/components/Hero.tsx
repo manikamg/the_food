@@ -6,14 +6,14 @@ import { FaArrowDown, FaArrowUpRightFromSquare, FaStar } from 'react-icons/fa6'
 gsap.registerPlugin(ScrollTrigger)
 
 interface HeroSectionProps {
-  eyebrow: string
-  titleTop: string
-  titleHighlight: string
-  titleBottom: string
-  description: string
-  image: string
-  imageAlt: string
-  ctaLabel: string
+  eyebrow?: string
+  titleTop?: string
+  titleHighlight?: string
+  titleBottom?: string
+  description?: string
+  image?: string
+  imageAlt?: string
+  ctaLabel?: string
   ctaTargetId: string
   audienceLabel?: string
 }

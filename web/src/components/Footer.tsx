@@ -1,9 +1,12 @@
+import { useEffect } from 'react'
 import { Link } from '@tanstack/react-router'
 import {
   FaArrowUpRightFromSquare,
   FaFacebookF,
   FaInstagram,
 } from 'react-icons/fa6'
+import { useAppDispatch, useAppSelector } from '#/hooks/redux'
+import { fetchFooter } from '#/store/slices/footerSlice'
 
 const footerLinks = {
   explore: [
@@ -19,6 +22,13 @@ const footerLinks = {
 }
 
 const Footer = () => {
+  const dispatch = useAppDispatch()
+  const { footerData } = useAppSelector((state) => state.footerReducer)
+
+  useEffect(() => {
+    dispatch(fetchFooter())
+  }, [dispatch])
+
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#10100F] text-[#F5F0E6]">
       {/* Decorative background */}
@@ -33,13 +43,11 @@ const Footer = () => {
               to="/"
               className="inline-block font-serif text-3xl font-semibold tracking-wide text-[#F5D29A]"
             >
-              THE FOOD<span className="text-[#D5A45E]">.</span>
+              {footerData?.title} <span className="text-[#D5A45E]"></span>
             </Link>
 
             <p className="mt-5 text-sm leading-7 text-white/55">
-              A place for every craving. Explore amazing flavours, discover your
-              favourite food counters and make every visit a memorable
-              experience.
+              {footerData?.description}
             </p>
 
             <div className="mt-7">
@@ -100,7 +108,8 @@ const Footer = () => {
 
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="#"
+                href={footerData?.insta_link}
+                target="_blank"
                 aria-label="Instagram"
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/65 transition-all duration-300 hover:border-[#D5A45E] hover:bg-[#D5A45E] hover:text-[#10100F]"
               >
@@ -108,7 +117,8 @@ const Footer = () => {
               </a>
 
               <a
-                href="#"
+                href={footerData?.fb_link}
+                target="_blank"
                 aria-label="Facebook"
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/65 transition-all duration-300 hover:border-[#D5A45E] hover:bg-[#D5A45E] hover:text-[#10100F]"
               >
@@ -121,7 +131,7 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="flex flex-col gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} The Food. All rights reserved.
+            © {new Date().getFullYear()} {footerData?.copywrite}
           </p>
 
           <p className="text-xs tracking-wide text-white/40">

@@ -44,11 +44,12 @@ function RootDocument() {
         <HeadContent />
       </head>
       <body>
-        <Navbar />
         <StoreProvider>
+          <Navbar />
           <Outlet />
+          <Footer />
         </StoreProvider>
-        <Footer />
+
         <Scripts />
       </body>
     </html>

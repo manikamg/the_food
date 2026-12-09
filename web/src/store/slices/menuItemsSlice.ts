@@ -44,28 +44,6 @@ export const fetchMenuItems = createAsyncThunk<
   }
 })
 
-// Fetch individual menu item details
-export const fetchMenuItemById = createAsyncThunk<
-  MenuItem,
-  { counterId: string; itemId: string },
-  { rejectValue: string }
->(
-  'menuItems/fetchMenuItemById',
-  async ({ counterId, itemId }, { rejectWithValue }) => {
-    try {
-      const response = await api.get<ApiResponse<MenuItem>>(
-        `/counters/${counterId}/menu-items/${itemId}`,
-      )
-
-      return response.data.data
-    } catch (error: any) {
-      return rejectWithValue(
-        error.response?.data?.message || 'Unable to fetch item details.',
-      )
-    }
-  },
-)
-
 const menuItemsSlice = createSlice({
   name: 'menuItems',
   initialState,
@@ -94,19 +72,6 @@ const menuItemsSlice = createSlice({
       })
       .addCase(fetchMenuItems.rejected, (state, action) => {
         state.loading = false
-        state.error = action.payload || 'Something went wrong.'
-      })
-
-      .addCase(fetchMenuItemById.pending, (state) => {
-        state.detailLoading = true
-        state.error = null
-      })
-      .addCase(fetchMenuItemById.fulfilled, (state, action) => {
-        state.detailLoading = false
-        state.selectedItem = action.payload
-      })
-      .addCase(fetchMenuItemById.rejected, (state, action) => {
-        state.detailLoading = false
         state.error = action.payload || 'Something went wrong.'
       })
   },
