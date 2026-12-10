@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\Api\V1\FooterSettingService;
 
+// Author: G Manikam | Software Engineer | Full Stack Developer ---------------------------
 class FooterSettingController extends Controller
 {
     protected $footerSettingService;

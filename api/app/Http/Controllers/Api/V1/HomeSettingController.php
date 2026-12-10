@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\Api\V1\HomeSettingService;
 
+// Author: G Manikam | Software Engineer | Full Stack Developer ---------------------------
 class HomeSettingController extends Controller
 {
     protected $homeSettingService;

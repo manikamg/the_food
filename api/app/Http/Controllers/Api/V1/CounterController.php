@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
+// Author: G Manikam | Software Engineer | Full Stack Developer ---------------------------
 class CounterController extends Controller
 {
     public function __construct(
@@ -28,7 +29,6 @@ class CounterController extends Controller
 
     public function store(Request $request): JsonResponse
     {
-        // Check image upload errors before validation.
         $image = $request->file('image');
 
         if ($image && !$image->isValid()) {

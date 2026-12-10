@@ -3,8 +3,6 @@ import { Link } from '@tanstack/react-router'
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Discover', href: '/discover' },
-  { label: 'Our Story', href: '/about' },
 ]
 
 const Navbar = () => {
@@ -17,10 +15,6 @@ const Navbar = () => {
         <Link to="/" className="group flex flex-col leading-none">
           <span className="font-serif text-2xl tracking-[0.12em] text-[#F5F0E6]">
             THE FOOD
-          </span>
-
-          <span className="mt-1 text-center text-[9px] font-medium tracking-[0.55em] text-[#D5A45E]">
-            COURT
           </span>
         </Link>
 
