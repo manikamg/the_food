@@ -11,7 +11,7 @@ import { fetchFooter } from '#/store/slices/footerSlice'
 const footerLinks = {
   explore: [
     { label: 'Home', to: '/' },
-    { label: 'All Counters', to: '/counters' },
+    { label: 'All Counters', to: '/#counters' },
     { label: 'Food Categories', to: '/#food-categories' },
     { label: 'Popular Dishes', to: '/#popular-dishes' },
   ],
